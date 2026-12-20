@@ -3,8 +3,8 @@
 # Kernel config based on: arch/arm64/configs/defconfig and sdm845.config
 maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
 pkgname=linux-postmarketos-qcom-sdm845
-pkgver=7.1_rc1
-pkgrel=6
+pkgver=7.3.7
+pkgrel=0
 _tag="sdm845-${pkgver/_/-}-r0"
 pkgdesc="Mainline Kernel fork for SDM845 devices"
 arch="aarch64"
@@ -30,10 +30,8 @@ makedepends="
 	rustfmt
 	zstd
 	"
-source="linux-$_tag.tar.gz::https://gitlab.com/sdm845-mainline/linux/-/archive/$_tag/linux-$_tag.tar.gz
+source="linux-$_tag.tar.bz2::https://gitlab.com/sdm845-mainline/linux/-/archive/$_tag/linux-$_tag.tar.bz2
 	config-${pkgname#linux-}.$arch
-	libbpf-Fix-UAF-in-strset__add_str.patch
-	enable-dynamic-ftrace.patch
 	"
 builddir="$srcdir/linux-$_tag"
 options="
@@ -43,6 +41,7 @@ options="
 	pmb:cross-native
 	pmb:kconfigcheck-community
 	pmb:kconfigcheck-lockdown
+	pmb:kconfigcheck-selinux
 	"
 
 _carch="arm64"
@@ -101,8 +100,6 @@ package() {
 }
 
 sha512sums="
-94da173aaf74dd33ef8ff9015e92759481cd0da5bd8a1e52c8664fd372d48a1155655001ad2e9d26557733c71ae8bc448e4ebdf1372b8f32159907a35f0306a9  linux-sdm845-7.1-rc1-r0.tar.gz
-b4c1df69ab04f95e71702cc2742ef9cb4bc40a568ccc96040de716b1ddddec298df13bf32c9b8bf1aba33247344c3934fc51fe598a010c54bae47c7c7abc1323  config-postmarketos-qcom-sdm845.aarch64
-e2555390d48cbbdc32a7d3f0c27599ff88f2fe3e786d1d0086caaa5b092cc3edcb6e95e2fb07034edb3793f6dc954da0662c723202eb7e2c4956c99b50919b12  libbpf-Fix-UAF-in-strset__add_str.patch
-e8b595f3e076896dc38f249c8908d58e2e6a858eaa77fe1e680f27db0e76d3d74c0b5dfebb7a4c57d546fee0b0f6eb81a38b20dfd72f985c9d02f28d79a5eceb  enable-dynamic-ftrace.patch
+db62e50326c645b906bab7c9e4df8ba0aad087cdecc7f2f1613cd1c31e313477e638b7d6ce4da90c46ccaef7a8893b147a2b197d026d5723c5b6dfd9f6f21bbe  linux-sdm845-7.3.7-r0.tar.bz2
+af730c79a5b9abf8dda3ce45361bd8eb87bc214dde377b4ce52714c2e12fa0ad1e4567f8ce3dddad42e63452b968890ba02bf8ff364e8d5c9cab3b1f0fec52da  config-postmarketos-qcom-sdm845.aarch64
 "
